@@ -1,0 +1,346 @@
+{
+  "status": "PASS",
+  "runtime_kind": "one registry and two independent HTTP instances",
+  "python": "3.12.2",
+  "platform": "macOS-26.7.4-arm64-arm-64bit",
+  "checks": {
+    "real_registration_discovery_and_two_client_requests": true,
+    "actual_heartbeat_renewal": true,
+    "interrupted_instance_expires_and_stale_window_fails_honestly": true,
+    "new_incarnation_and_rejected_stale_operations": true,
+    "current_owner_explicit_deregistration": true,
+    "registry_restart_new_epoch_and_live_reregistration": true
+  },
+  "token_handling": "lease_token fields contain SHA256 fingerprints, never bearer tokens",
+  "processes": [
+    {
+      "role": "registry",
+      "pid": 44706,
+      "port": 54962,
+      "ready": true
+    },
+    {
+      "role": "alpha",
+      "pid": 44708,
+      "port": 54963,
+      "ready": true,
+      "first_lease": {
+        "registration": {
+          "boot_epoch": "3dff5ac13c8e4e9bbe44f7379cb1e499",
+          "service_id": "echo",
+          "instance_id": "alpha",
+          "endpoint": "http://127.0.0.1:54963",
+          "incarnation": "4a0397415e2a405db0677fb88b5a400b",
+          "attempt_id": "6f43029f2f1240159c114b1b3f27e2e4"
+        },
+        "lease": {
+          "boot_epoch": "3dff5ac13c8e4e9bbe44f7379cb1e499",
+          "service_id": "echo",
+          "instance_id": "alpha",
+          "generation": 1,
+          "lease_token": "946eca5270a4ee24d70915f9ad1055bf7a8829b4bd73e007eb5dba00013b4857",
+          "remaining_seconds": 3.0,
+          "incarnation": "4a0397415e2a405db0677fb88b5a400b",
+          "attempt_id": "6f43029f2f1240159c114b1b3f27e2e4",
+          "endpoint": "http://127.0.0.1:54963"
+        }
+      }
+    },
+    {
+      "role": "beta",
+      "pid": 44715,
+      "port": 54964,
+      "ready": true,
+      "first_lease": {
+        "registration": {
+          "boot_epoch": "3dff5ac13c8e4e9bbe44f7379cb1e499",
+          "service_id": "echo",
+          "instance_id": "beta",
+          "endpoint": "http://127.0.0.1:54964",
+          "incarnation": "03ac32e13eab43fb9f04a5f525a83ece",
+          "attempt_id": "276ba2c9f38c49e5900dfbea3efda7fa"
+        },
+        "lease": {
+          "boot_epoch": "3dff5ac13c8e4e9bbe44f7379cb1e499",
+          "service_id": "echo",
+          "instance_id": "beta",
+          "generation": 2,
+          "lease_token": "9d81d916ebd28f5a888d2e826c2168931d73c7af2040b1b3b05dbbc9d1677e2c",
+          "remaining_seconds": 3.0,
+          "incarnation": "03ac32e13eab43fb9f04a5f525a83ece",
+          "attempt_id": "276ba2c9f38c49e5900dfbea3efda7fa",
+          "endpoint": "http://127.0.0.1:54964"
+        }
+      }
+    },
+    {
+      "role": "alpha",
+      "pid": 44738,
+      "port": 54963,
+      "ready": true,
+      "first_lease": {
+        "registration": {
+          "boot_epoch": "3dff5ac13c8e4e9bbe44f7379cb1e499",
+          "service_id": "echo",
+          "instance_id": "alpha",
+          "endpoint": "http://127.0.0.1:54963",
+          "incarnation": "ce059f0a6e774be3ac831fc8dd5686fe",
+          "attempt_id": "4a0bbfa0923c493b9f7fca578f8551ac"
+        },
+        "lease": {
+          "boot_epoch": "3dff5ac13c8e4e9bbe44f7379cb1e499",
+          "service_id": "echo",
+          "instance_id": "alpha",
+          "generation": 3,
+          "lease_token": "cc182d24dac3b5c6800959363185dc3318db6c682d724be665f94e62ceb490ec",
+          "remaining_seconds": 3.0,
+          "incarnation": "ce059f0a6e774be3ac831fc8dd5686fe",
+          "attempt_id": "4a0bbfa0923c493b9f7fca578f8551ac",
+          "endpoint": "http://127.0.0.1:54963"
+        }
+      }
+    },
+    {
+      "role": "beta",
+      "pid": 44740,
+      "port": 54964,
+      "ready": true,
+      "first_lease": {
+        "registration": {
+          "boot_epoch": "3dff5ac13c8e4e9bbe44f7379cb1e499",
+          "service_id": "echo",
+          "instance_id": "beta",
+          "endpoint": "http://127.0.0.1:54964",
+          "incarnation": "cd55ea3ebfc341ac9fd0928e7905841d",
+          "attempt_id": "b62a762f59f64eb9a4d78cb222434dcc"
+        },
+        "lease": {
+          "boot_epoch": "3dff5ac13c8e4e9bbe44f7379cb1e499",
+          "service_id": "echo",
+          "instance_id": "beta",
+          "generation": 4,
+          "lease_token": "5be9031c063a6be52cd0be824e742dfe50181e4f05555b6b2fb63ab0d3798fb0",
+          "remaining_seconds": 3.0,
+          "incarnation": "cd55ea3ebfc341ac9fd0928e7905841d",
+          "attempt_id": "b62a762f59f64eb9a4d78cb222434dcc",
+          "endpoint": "http://127.0.0.1:54964"
+        }
+      }
+    },
+    {
+      "role": "registry",
+      "pid": 44744,
+      "port": 54962,
+      "ready": true
+    }
+  ],
+  "initial_discovery": {
+    "boot_epoch": "3dff5ac13c8e4e9bbe44f7379cb1e499",
+    "service_id": "echo",
+    "instances": [
+      {
+        "boot_epoch": "3dff5ac13c8e4e9bbe44f7379cb1e499",
+        "service_id": "echo",
+        "instance_id": "alpha",
+        "generation": 1,
+        "incarnation": "4a0397415e2a405db0677fb88b5a400b",
+        "endpoint": "http://127.0.0.1:54963",
+        "remaining_seconds": 2.6983000420732424
+      },
+      {
+        "boot_epoch": "3dff5ac13c8e4e9bbe44f7379cb1e499",
+        "service_id": "echo",
+        "instance_id": "beta",
+        "generation": 2,
+        "incarnation": "03ac32e13eab43fb9f04a5f525a83ece",
+        "endpoint": "http://127.0.0.1:54964",
+        "remaining_seconds": 2.9322384590050206
+      }
+    ]
+  },
+  "initial_work": [
+    {
+      "service_id": "echo",
+      "instance_id": "alpha",
+      "incarnation": "4a0397415e2a405db0677fb88b5a400b",
+      "message": "Fictional Harbor service response",
+      "pid": 44708
+    },
+    {
+      "service_id": "echo",
+      "instance_id": "beta",
+      "incarnation": "03ac32e13eab43fb9f04a5f525a83ece",
+      "message": "Fictional Harbor service response",
+      "pid": 44715
+    }
+  ],
+  "heartbeat_observation": {
+    "status": "ready",
+    "service_id": "echo",
+    "instance_id": "alpha",
+    "incarnation": "4a0397415e2a405db0677fb88b5a400b",
+    "pid": 44708,
+    "membership": "registered",
+    "renewals": 2,
+    "boot_epoch": "3dff5ac13c8e4e9bbe44f7379cb1e499",
+    "generation": 1
+  },
+  "stopped_alpha": {
+    "role": "alpha",
+    "pid": 44708,
+    "exit_code": -9,
+    "abrupt": true
+  },
+  "stale_window_request": {
+    "status": 503,
+    "error": "endpoint_unavailable"
+  },
+  "expiry": {
+    "observed_seconds_after_stop": 2.6836,
+    "discovery": {
+      "boot_epoch": "3dff5ac13c8e4e9bbe44f7379cb1e499",
+      "service_id": "echo",
+      "instances": [
+        {
+          "boot_epoch": "3dff5ac13c8e4e9bbe44f7379cb1e499",
+          "service_id": "echo",
+          "instance_id": "beta",
+          "generation": 2,
+          "incarnation": "03ac32e13eab43fb9f04a5f525a83ece",
+          "endpoint": "http://127.0.0.1:54964",
+          "remaining_seconds": 2.7334330420708284
+        }
+      ]
+    }
+  },
+  "reregistered_work": {
+    "service_id": "echo",
+    "instance_id": "alpha",
+    "incarnation": "ce059f0a6e774be3ac831fc8dd5686fe",
+    "message": "Fictional Harbor service response",
+    "pid": 44738
+  },
+  "stale_operations": {
+    "heartbeat": {
+      "status": 409,
+      "error": "stale_lease"
+    },
+    "deregister": {
+      "status": 409,
+      "error": "stale_lease"
+    },
+    "registration": {
+      "status": 409,
+      "error": "stale_registration_attempt"
+    }
+  },
+  "explicit_deregistration": {
+    "status": "deregistered",
+    "generation": 2
+  },
+  "restart": {
+    "previous_boot_epoch": "3dff5ac13c8e4e9bbe44f7379cb1e499",
+    "fresh_health": {
+      "status": "ready",
+      "boot_epoch": "c63c337b122f478ea66f69bcc1306695",
+      "active_count": 0,
+      "lifetime_count": 0,
+      "pid": 44744
+    },
+    "old_heartbeat": {
+      "status": 409,
+      "error": "stale_lease"
+    },
+    "old_registration": {
+      "status": 409,
+      "error": "stale_boot"
+    },
+    "recovered_discovery": {
+      "boot_epoch": "c63c337b122f478ea66f69bcc1306695",
+      "service_id": "echo",
+      "instances": [
+        {
+          "boot_epoch": "c63c337b122f478ea66f69bcc1306695",
+          "service_id": "echo",
+          "instance_id": "alpha",
+          "generation": 2,
+          "incarnation": "ce059f0a6e774be3ac831fc8dd5686fe",
+          "endpoint": "http://127.0.0.1:54963",
+          "remaining_seconds": 2.9862126659136266
+        },
+        {
+          "boot_epoch": "c63c337b122f478ea66f69bcc1306695",
+          "service_id": "echo",
+          "instance_id": "beta",
+          "generation": 1,
+          "incarnation": "cd55ea3ebfc341ac9fd0928e7905841d",
+          "endpoint": "http://127.0.0.1:54964",
+          "remaining_seconds": 2.975493499892764
+        }
+      ]
+    },
+    "actual_work": [
+      {
+        "service_id": "echo",
+        "instance_id": "alpha",
+        "incarnation": "ce059f0a6e774be3ac831fc8dd5686fe",
+        "message": "Fictional Harbor service response",
+        "pid": 44738
+      },
+      {
+        "service_id": "echo",
+        "instance_id": "beta",
+        "incarnation": "cd55ea3ebfc341ac9fd0928e7905841d",
+        "message": "Fictional Harbor service response",
+        "pid": 44740
+      }
+    ]
+  },
+  "cleanup": {
+    "owned_processes_exited": true,
+    "owned_listeners_closed": true,
+    "owned_descriptors_closed": true,
+    "owned_http_clients_closed": true,
+    "all_cleanup_attempts_succeeded": true,
+    "owned_temporary_state_removed": true
+  },
+  "retained_child_logs": [
+    {
+      "name": "discovery-fb6ez05s-registry-0.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "truncated": false
+    },
+    {
+      "name": "discovery-fb6ez05s-alpha-1.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "truncated": false
+    },
+    {
+      "name": "discovery-fb6ez05s-beta-2.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "truncated": false
+    },
+    {
+      "name": "discovery-fb6ez05s-alpha-3.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "truncated": false
+    },
+    {
+      "name": "discovery-fb6ez05s-beta-4.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "truncated": false
+    },
+    {
+      "name": "discovery-fb6ez05s-registry-5.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "truncated": false
+    }
+  ],
+  "elapsed_seconds": 8.204
+}
